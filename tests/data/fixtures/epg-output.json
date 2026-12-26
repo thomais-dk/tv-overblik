@@ -1,0 +1,136 @@
+{
+ "channels": [
+  {
+   "xmltv_id": "dr1",
+   "name": "DR1",
+   "site": "allente.dk",
+   "site_id": "30001",
+   "lang": "da"
+  },
+  {
+   "xmltv_id": "dr2",
+   "name": "DR2",
+   "site": "allente.dk",
+   "site_id": "30002",
+   "lang": "da"
+  },
+  {
+   "xmltv_id": "tv2",
+   "name": "TV 2",
+   "site": "allente.dk",
+   "site_id": "30003",
+   "lang": "da"
+  }
+ ],
+ "programs": [
+  {
+   "site": "allente.dk",
+   "channel": "dr1",
+   "start": 1798306200000,
+   "stop": 1798309800000,
+   "titles": [
+    {
+     "value": "  Aftenshowet ",
+     "lang": "da"
+    }
+   ],
+   "descriptions": [
+    {
+     "value": "Live fra København.",
+     "lang": "da"
+    }
+   ]
+  },
+  {
+   "site": "allente.dk",
+   "channel": "dr1",
+   "start": 1798302600000,
+   "stop": 1798306200000,
+   "titles": [
+    {
+     "value": "TV-Avisen",
+     "lang": "da"
+    }
+   ],
+   "descriptions": []
+  },
+  {
+   "site": "allente.dk",
+   "channel": "dr1",
+   "start": 1798309800000,
+   "stop": 1798311600000,
+   "titles": [],
+   "descriptions": []
+  },
+  {
+   "site": "allente.dk",
+   "channel": "dr1",
+   "start": 1798311600000,
+   "stop": 0,
+   "titles": [
+    {
+     "value": "Film uden sluttid",
+     "lang": "da"
+    }
+   ],
+   "descriptions": [
+    {
+     "value": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx ord ord ord ord ord ord ord ord ord ord ord ord ord ord ord ord ord ord ord ord ord ord ord ord ord ord ord ord ord ord ord ord ord ord ord ord ord ord ord ord ord ord ord ord ord ord ord ord ord ord ord ord ord ord ord ord ord ord ord ord ord ord ord ord ord ord ord ord ord ord ord ord ord ord ord ord ord ord ord ord ord ord ord ord ord ord ord ord ord ord ord ord ord ord ord ord ord ord ord ord ord ord ord ord ord ord ord ord ord ord ord ord ord ord ord ord ord ord ord ord ord ord ord ord ord ord ord ord ord ord ord ord ord ord ord ord ord ord ord ord ord ord ord ord ord ord ord ord ord ord ",
+     "lang": "da"
+    }
+   ]
+  },
+  {
+   "site": "allente.dk",
+   "channel": "dr2",
+   "start": 1798304400000,
+   "stop": 1798308000000,
+   "titles": [
+    {
+     "value": "Dokumentar",
+     "lang": "da"
+    }
+   ],
+   "descriptions": []
+  },
+  {
+   "site": "allente.dk",
+   "channel": "dr2",
+   "start": 1798304400000,
+   "stop": 1798308000000,
+   "titles": [
+    {
+     "value": "Dokumentar dublet",
+     "lang": "da"
+    }
+   ],
+   "descriptions": []
+  },
+  {
+   "site": "allente.dk",
+   "channel": "tv2",
+   "start": 1798300800000,
+   "stop": 1798307700000,
+   "titles": [
+    {
+     "value": "Go aften Danmark",
+     "lang": "da"
+    }
+   ],
+   "descriptions": []
+  },
+  {
+   "site": "allente.dk",
+   "channel": "ukendt",
+   "start": 1798300800000,
+   "stop": 1798304400000,
+   "titles": [
+    {
+     "value": "Skal ignoreres",
+     "lang": "da"
+    }
+   ],
+   "descriptions": []
+  }
+ ]
+}
