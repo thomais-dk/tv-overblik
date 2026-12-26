@@ -18,5 +18,5 @@ Projektet bygges med [GitHub Spec Kit](https://github.com/github/spec-kit) (spec
 - [x] Principper (constitution)
 - [x] Specifikation
 - [x] Teknisk plan (`specs/001-tv-overblik/plan.md`)
-- [ ] Opgaveliste
+- [x] Opgaveliste (`specs/001-tv-overblik/tasks.md`)
 - [ ] Implementering og udgivelse på GitHub Pages
