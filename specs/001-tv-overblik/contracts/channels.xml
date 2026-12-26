@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Kanalliste til iptv-org/epg (bruges med grab-kommandoens channels-parameter).
+  Kontrakt mellem hentningen og resten af løsningen:
+    site     = kilden i iptv-org
+    site_id  = kanalens id hos kilden (fra sites/<kilde>/*.channels.xml, 2026-12-26)
+    xmltv_id = vores eget, stabile kanal-id. Det bruges i guide.json og i konfigurationen.
+  45 af 52 kanaler i ØAF's fuldpakke. Se research.md R1 for de 7, der ikke er med.
+  Implementeringen kopierer filen til data/channels.xml.
+-->
+<channels>
+  <!-- allente.dk: 37 kanaler -->
+  <channel site="allente.dk" site_id="30001" lang="da" xmltv_id="dr1">DR1</channel>
+  <channel site="allente.dk" site_id="30002" lang="da" xmltv_id="dr2">DR2</channel>
+  <channel site="allente.dk" site_id="30021" lang="da" xmltv_id="dr-ramasjang">DR Ramasjang</channel>
+  <channel site="allente.dk" site_id="30003" lang="da" xmltv_id="tv2">TV 2</channel>
+  <channel site="allente.dk" site_id="30013" lang="da" xmltv_id="tv2-charlie">TV 2 Charlie</channel>
+  <channel site="allente.dk" site_id="30012" lang="da" xmltv_id="tv2-news">TV 2 News</channel>
+  <channel site="allente.dk" site_id="30014" lang="da" xmltv_id="tv2-fri">TV 2 Fri</channel>
+  <channel site="allente.dk" site_id="30011" lang="da" xmltv_id="tv2-sport">TV 2 Sport</channel>
+  <channel site="allente.dk" site_id="30051" lang="da" xmltv_id="tv2-sport-x">TV 2 Sport X</channel>
+  <channel site="allente.dk" site_id="30007" lang="da" xmltv_id="tv3">TV3</channel>
+  <channel site="allente.dk" site_id="30032" lang="da" xmltv_id="tv3plus">TV3+</channel>
+  <channel site="allente.dk" site_id="30008" lang="da" xmltv_id="tv3-puls">TV3 Puls</channel>
+  <channel site="allente.dk" site_id="30050" lang="da" xmltv_id="tv3-max">TV3 Max</channel>
+  <channel site="allente.dk" site_id="30027" lang="da" xmltv_id="tv3-sport">TV3 Sport</channel>
+  <channel site="allente.dk" site_id="30004" lang="da" xmltv_id="kanal4">Kanal 4</channel>
+  <channel site="allente.dk" site_id="30005" lang="da" xmltv_id="kanal5">Kanal 5</channel>
+  <channel site="allente.dk" site_id="30006" lang="da" xmltv_id="6eren">6'eren</channel>
+  <channel site="allente.dk" site_id="30009" lang="da" xmltv_id="canal9">Canal 9</channel>
+  <channel site="allente.dk" site_id="30015" lang="da" xmltv_id="dk4">dk4</channel>
+  <channel site="allente.dk" site_id="30026" lang="da" xmltv_id="sport-live">Sport Live</channel>
+  <channel site="allente.dk" site_id="30018" lang="da" xmltv_id="discovery">Discovery Channel</channel>
+  <channel site="allente.dk" site_id="50007" lang="da" xmltv_id="history">History Channel</channel>
+  <channel site="allente.dk" site_id="50012" lang="da" xmltv_id="mtv">MTV</channel>
+  <channel site="allente.dk" site_id="50022" lang="da" xmltv_id="eurosport1">Eurosport 1</channel>
+  <channel site="allente.dk" site_id="30010" lang="da" xmltv_id="eurosport2">Eurosport 2</channel>
+  <channel site="allente.dk" site_id="50019" lang="da" xmltv_id="cartoon-network">Cartoon Network</channel>
+  <channel site="allente.dk" site_id="20062" lang="da" xmltv_id="nickelodeon">Nickelodeon</channel>
+  <channel site="allente.dk" site_id="50018" lang="da" xmltv_id="nick-jr">Nickelodeon Jr.</channel>
+  <channel site="allente.dk" site_id="50024" lang="da" xmltv_id="cnn">CNN</channel>
+  <channel site="allente.dk" site_id="50038" lang="da" xmltv_id="bbc-nordic">BBC Nordic</channel>
+  <channel site="allente.dk" site_id="20001" lang="da" xmltv_id="svt1">SVT1</channel>
+  <channel site="allente.dk" site_id="20002" lang="da" xmltv_id="svt2">SVT2</channel>
+  <channel site="allente.dk" site_id="20004" lang="da" xmltv_id="tv4">TV4</channel>
+  <channel site="allente.dk" site_id="10001" lang="da" xmltv_id="nrk1">NRK1</channel>
+  <channel site="allente.dk" site_id="50147" lang="da" xmltv_id="ard">ARD</channel>
+  <channel site="allente.dk" site_id="50146" lang="da" xmltv_id="zdf">ZDF</channel>
+  <channel site="allente.dk" site_id="50148" lang="da" xmltv_id="rtl">RTL</channel>
+
+  <!-- tv24.se: 5 kanaler -->
+  <channel site="tv24.se" site_id="tv2-echo" lang="da" xmltv_id="tv2-echo">TV 2 Echo</channel>
+  <channel site="tv24.se" site_id="tv-2-direkte" lang="no" xmltv_id="tv2-norge">TV 2 Norge</channel>
+  <channel site="tv24.se" site_id="disney-channel" lang="da" xmltv_id="disney-channel">Disney Channel</channel>
+  <channel site="tv24.se" site_id="prosieben" lang="de" xmltv_id="prosieben">ProSieben</channel>
+  <channel site="tv24.se" site_id="sat1" lang="de" xmltv_id="sat1">Sat.1</channel>
+
+  <!-- tv24.co.uk: 2 kanaler -->
+  <channel site="tv24.co.uk" site_id="ndr-fernsehen-hh" lang="de" xmltv_id="ndr">NDR</channel>
+  <channel site="tv24.co.uk" site_id="france-24-english" lang="en" xmltv_id="france24">France 24 English</channel>
+
+  <!-- tv.nu: 1 kanal -->
+  <channel site="tv.nu" site_id="disney-junior" lang="da" xmltv_id="disney-junior">Disney Junior</channel>
+</channels>

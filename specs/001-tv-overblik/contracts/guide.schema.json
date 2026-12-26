@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://thomais-dk.github.io/tv-overblik/contracts/guide.schema.json",
+  "title": "Programoversigt (data/guide.json)",
+  "description": "Det eneste dataformat siden læser. Bygges af scripts/build-guide.mjs ud fra iptv-org/epg's JSON-output og den forrige udgave. Siden må aldrig læse kildernes format direkte (princip V).",
+  "type": "object",
+  "required": ["version", "generatedAt", "channels"],
+  "additionalProperties": false,
+  "properties": {
+    "version": { "const": 1 },
+    "generatedAt": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Hvornår filen blev bygget. Bruges til advarslen om forældede data (> 24 timer)."
+    },
+    "channels": {
+      "type": "array",
+      "description": "Alle kanaler i data/channels.xml, også dem uden data. Rækkefølge og udvalg bestemmes af config.json, ikke her.",
+      "items": { "$ref": "#/$defs/channel" }
+    }
+  },
+  "$defs": {
+    "channel": {
+      "type": "object",
+      "required": ["id", "name", "fetchedAt", "programs"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$", "description": "Samme id som xmltv_id i channels.xml og i konfigurationen." },
+        "name": { "type": "string", "minLength": 1, "description": "Navnet, der vises og læses op." },
+        "fetchedAt": {
+          "type": ["string", "null"],
+          "format": "date-time",
+          "description": "Sidste vellykkede hentning for kanalen. null = aldrig hentet."
+        },
+        "programs": {
+          "type": "array",
+          "description": "Sorteret efter start. Kun programmer, der slutter efter generatedAt minus 1 time. Tomt = 'Ingen oplysninger'.",
+          "items": { "$ref": "#/$defs/program" }
+        }
+      }
+    },
+    "program": {
+      "type": "object",
+      "required": ["title", "start"],
+      "additionalProperties": false,
+      "properties": {
+        "title": { "type": "string", "minLength": 1 },
+        "start": { "type": "string", "format": "date-time", "description": "ISO 8601 med tidszone." },
+        "stop": {
+          "type": ["string", "null"],
+          "format": "date-time",
+          "description": "null når kilden ikke angiver et sluttidspunkt. Siden bruger så næste programs start."
+        },
+        "description": { "type": ["string", "null"], "maxLength": 500, "description": "Kort beskrivelse, vises først ved tryk." }
+      }
+    }
+  }
+}

@@ -211,6 +211,9 @@ Moren kan se programmerne for de næste par dage.
 - En native app til iPad eller andre platforme.
 - Programdata for TV 2 Kosmopol, Hovedstaden, Uptown, Uptown Classic og Folketingskanalen. Der
   findes ingen brugbar kilde, og brugeren ser næppe kanalerne. De kan tilføjes senere.
+- Programdata for DR Synstolkning, som ingen af kilderne har (fundet under planlægningen, se
+  research.md R1). Kan måske tilføjes senere via DR's officielle API.
+- Prøvekanalen, som er en testkanal uden programoversigt.
 
 ## Assumptions
 
