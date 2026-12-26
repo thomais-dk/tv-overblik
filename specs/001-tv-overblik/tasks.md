@@ -29,11 +29,11 @@ sig.
 
 **Purpose**: Projektets grundstruktur og værktøjer
 
-- [ ] T001 Opret `package.json` i roden med `"type": "module"`, Node 22 i `engines`, afhængighederne `yaml` og `ajv` (+ `ajv-formats`), udviklingsafhængighederne `@playwright/test` og `@axe-core/playwright`, og scripts `fetch-epg`, `build-guide`, `build-config`, `test` (`node --test tests/data`) og `test:ui` (`playwright test`), jf. [quickstart.md](./quickstart.md) trin 1-3
-- [ ] T002 [P] Opret `.gitignore` i roden med `node_modules/`, `.epg/` (klonet iptv-org/epg), `epg-output.json`, `site/data/`, `site/config.json`, `health.json`, `test-results/` og `playwright-report/`
-- [ ] T003 [P] Kopiér [contracts/channels.xml](./contracts/channels.xml) uændret til `data/channels.xml`
-- [ ] T004 [P] Opret `config/tv-overblik.yaml` præcis efter [contracts/config.md](./contracts/config.md): danske kommentarer, `mine_kanaler` = dr1, dr2, tv2, tv2-news, tv3, `tema: lys`, `skriftstoerrelse: 1.0`, og `alle_kanaler` med alle 45 id'er fra `data/channels.xml` i samme rækkefølge
-- [ ] T005 [P] Opret `playwright.config.js` med kun WebKit-projektet, enhedsprofilen `devices['iPad (gen 7)']`, `testDir: 'tests/ui'`, og en `webServer`, der serverer `site/` statisk (fx `npx http-server site -p 4173`, tilføj `http-server` som udviklingsafhængighed i `package.json`)
+- [X] T001 Opret `package.json` i roden med `"type": "module"`, Node 22 i `engines`, afhængighederne `yaml` og `ajv` (+ `ajv-formats`), udviklingsafhængighederne `@playwright/test` og `@axe-core/playwright`, og scripts `fetch-epg`, `build-guide`, `build-config`, `test` (`node --test tests/data`) og `test:ui` (`playwright test`), jf. [quickstart.md](./quickstart.md) trin 1-3
+- [X] T002 [P] Opret `.gitignore` i roden med `node_modules/`, `.epg/` (klonet iptv-org/epg), `epg-output.json`, `site/data/`, `site/config.json`, `health.json`, `test-results/` og `playwright-report/`
+- [X] T003 [P] Kopiér [contracts/channels.xml](./contracts/channels.xml) uændret til `data/channels.xml`
+- [X] T004 [P] Opret `config/tv-overblik.yaml` præcis efter [contracts/config.md](./contracts/config.md): danske kommentarer, `mine_kanaler` = dr1, dr2, tv2, tv2-news, tv3, `tema: lys`, `skriftstoerrelse: 1.0`, og `alle_kanaler` med alle 45 id'er fra `data/channels.xml` i samme rækkefølge
+- [X] T005 [P] Opret `playwright.config.js` med kun WebKit-projektet, enhedsprofilen `devices['iPad (gen 7)']`, `testDir: 'tests/ui'`, og en `webServer`, der serverer `site/` statisk (fx `npx http-server site -p 4173`, tilføj `http-server` som udviklingsafhængighed i `package.json`)
 
 ---
 
@@ -46,22 +46,22 @@ dette.
 
 ### Tests for Foundational ⚠️
 
-- [ ] T006 [P] Opret testdata i `tests/data/fixtures/`: `epg-output.json` i iptv-org/epg's JSON-format (`{ channels, programs }`, programmer med `channel`, `title`, `description`, `start`, `stop`) for 3 kanaler inkl. ét program uden titel og ét uden `stop`; `previous-guide.json` i formatet fra [contracts/guide.schema.json](./contracts/guide.schema.json) med 4 kanaler, hvoraf én ikke er i det nye output; samt `config-valid.yaml` og fire ugyldige YAML-filer (ukendt id i `mine_kanaler`, dublet, `tema: blå`, `skriftstoerrelse: 2`)
-- [ ] T007 [P] Skriv `tests/data/build-config.test.mjs`: den gyldige fil giver `config.json` som i [contracts/config.md](./contracts/config.md#output-til-siden-configjson); hver ugyldig fil afvises med en dansk fejlbesked, der nævner felt og værdi; reglerne for data-model.md Kanalliste.favorites, Kanalliste.channels, Kanalliste.theme og Kanalliste.textScale testes hver for sig
-- [ ] T008 [P] Skriv `tests/data/build-guide.test.mjs`, der dækker alle 5 fletteregler i [data-model.md](./data-model.md#fletteregler-i-build-guide), sundhedstilstandene "Sund", "Delvist forældet" og "Forældet", og at outputtet validerer mod [contracts/guide.schema.json](./contracts/guide.schema.json); brug et fast tidspunkt for "nu"
+- [X] T006 [P] Opret testdata i `tests/data/fixtures/`: `epg-output.json` i iptv-org/epg's JSON-format (`{ channels, programs }`, programmer med `channel`, `title`, `description`, `start`, `stop`) for 3 kanaler inkl. ét program uden titel og ét uden `stop`; `previous-guide.json` i formatet fra [contracts/guide.schema.json](./contracts/guide.schema.json) med 4 kanaler, hvoraf én ikke er i det nye output; samt `config-valid.yaml` og fire ugyldige YAML-filer (ukendt id i `mine_kanaler`, dublet, `tema: blå`, `skriftstoerrelse: 2`)
+- [X] T007 [P] Skriv `tests/data/build-config.test.mjs`: den gyldige fil giver `config.json` som i [contracts/config.md](./contracts/config.md#output-til-siden-configjson); hver ugyldig fil afvises med en dansk fejlbesked, der nævner felt og værdi; reglerne for data-model.md Kanalliste.favorites, Kanalliste.channels, Kanalliste.theme og Kanalliste.textScale testes hver for sig
+- [X] T008 [P] Skriv `tests/data/build-guide.test.mjs`, der dækker alle 5 fletteregler i [data-model.md](./data-model.md#fletteregler-i-build-guide), sundhedstilstandene "Sund", "Delvist forældet" og "Forældet", og at outputtet validerer mod [contracts/guide.schema.json](./contracts/guide.schema.json); brug et fast tidspunkt for "nu"
 
 ### Implementation for Foundational
 
-- [ ] T009 Implementér `scripts/build-config.mjs`: læs `config/tv-overblik.yaml` og `data/channels.xml`, validér data-model.md Kanalliste.favorites, Kanalliste.channels, Kanalliste.theme og Kanalliste.textScale med reglerne og de danske fejlbeskeder i [contracts/config.md](./contracts/config.md#regler-valideres-af-scriptsbuild-configmjs), oversæt `lys`/`mørk` til `light`/`dark`, og skriv `site/config.json`; afslut med kode 1 og fejlen på stderr ved ugyldig fil (gør T007 grøn)
-- [ ] T010 [P] Implementér `scripts/fetch-epg.mjs`: kør `npm run grab` i `.epg/` med `--channels=../data/channels.xml --json=../epg-output.json --output=../guide.xml --days=2 --maxConnections=2 --delay=1000`; en fejl i én kilde må ikke stoppe scriptet, men skal logges; scriptet fejler kun, hvis `epg-output.json` ikke bliver skrevet (R1, R4)
-- [ ] T011 Implementér `scripts/build-guide.mjs`: læs `epg-output.json`, `data/channels.xml` og den forrige guide (filsti eller URL fra argument; 404 = start tom), og byg `site/data/guide.json` efter flettereglerne i data-model.md, med felterne data-model.md Programoversigt.version, Programoversigt.generatedAt, Programoversigt.channels, Kanal.id, Kanal.name, Kanal.fetchedAt, Kanal.programs, Program.title, Program.start, Program.stop og Program.description; for Program.description gælder den kanoniske afkortning ved et ordskifte med "…"; skriv også `health.json` med tilstand og berørte kanaler efter data-model.md's sundhedstabel; validér mod skemaet med `ajv` før skrivning (gør T008 grøn)
-- [ ] T012 [P] Implementér `scripts/report-health.mjs`: læs `health.json` (og en evt. fejlbesked fra build-config), og brug GitHubs REST API med `GITHUB_TOKEN` til at oprette et issue med mærket `datafejl` (opret mærket, hvis det mangler), kommentere på det åbne, eller lukke det, når tilstanden er "Sund" (R5); issueteksten er på dansk og lister kanaler uden friske data
-- [ ] T013 Opret `.github/workflows/opdater-og-udgiv.yml` præcis efter workflow-diagrammet i [plan.md](./plan.md#workflow-opdater-og-udgivyml): triggere `schedule` (`17 3,15 * * *`), `push` til `main` på stierne `site/**`, `config/**`, `data/**`, `scripts/**`, og `workflow_dispatch`; jobbet `build` kloner iptv-org/epg fastlåst til et commit-SHA i `.epg/`, henter den forrige guide fra `https://thomais-dk.github.io/tv-overblik/data/guide.json` og uploader `site/` med `actions/upload-pages-artifact@v4`; `deploy` bruger `actions/configure-pages@v5` og `actions/deploy-pages@v4` med `pages: write` og `id-token: write`; `maintain` kører altid (`if: always()`) med `issues: write` og `actions: write`, kalder `report-health.mjs` og genaktiverer workflowen med `gh api -X PUT repos/${{ github.repository }}/actions/workflows/opdater-og-udgiv.yml/enable` (R4); `concurrency` sikrer, at kun én kørsel ad gangen
-- [ ] T014 [P] Opret `site/index.html` med `lang="da"`, viewport uden zoom-spærring, `<header>` med de tre knapper fra [contracts/ui.md](./contracts/ui.md#knapper) (synlig tekst + `aria-label` præcis som i tabellen), `<main id="kanaler" aria-live="polite">`, et beskedområde `role="status"` og knappen "Læs alle op" nederst; ES-modulet `js/app.js` indlæses med `type="module"`
-- [ ] T015 [P] Opret `site/css/app.css` med CSS-variabler for de to temaer i [contracts/ui.md](./contracts/ui.md#tema), `--tekst: calc(59px * var(--skala, 1))`, knapper på mindst 104 × 104 px (R7), tydelig fokusmarkering, rækkehøjde så højst 5 kanaler fylder iPad-skærmen i stående og liggende format (FR-003), og ingen vandret rulning
-- [ ] T016 [P] Implementér `site/js/data.js`: hent `config.json` og `data/guide.json` (`cache: 'no-store'`), anvend data-model.md Kanalliste.theme som `data-tema` på `<html>` og data-model.md Kanalliste.textScale som `--skala`, og returnér kanalerne i rækkefølgen fra data-model.md Kanalliste.channels; kanaler i konfigurationen, der mangler i guiden, får en tom programliste
-- [ ] T017 [P] Implementér `site/js/time.js`: `formatTid(iso)` → `"20.00"` i Europe/Copenhagen, `tidSomOrd(iso)` → `"20 nul nul"` til oplæsning ([contracts/ui.md](./contracts/ui.md#oplæsning)), `nu()` der kan overstyres i test via `window.__NU__`, `effektivStop(program, næste)` der bruger næste programs start, når data-model.md Program.stop er null, og `næsteSkift(kanaler, nu)` = det tidligste af næste programslut og næste midnat (R6)
-- [ ] T018 [P] Opret testdata til siden i `tests/ui/fixtures/`: `guide.json` med 7 kanaler (én helt uden programmer, ét program uden `stop`, én meget lang titel), `config.json` med 3 favoritter, og en hjælpefunktion `tests/ui/helpers.js`, der ruter `config.json`/`data/guide.json` til testdata, sætter et fast tidspunkt via `window.__NU__` og kan skrue tiden frem
+- [X] T009 Implementér `scripts/build-config.mjs`: læs `config/tv-overblik.yaml` og `data/channels.xml`, validér data-model.md Kanalliste.favorites, Kanalliste.channels, Kanalliste.theme og Kanalliste.textScale med reglerne og de danske fejlbeskeder i [contracts/config.md](./contracts/config.md#regler-valideres-af-scriptsbuild-configmjs), oversæt `lys`/`mørk` til `light`/`dark`, og skriv `site/config.json`; afslut med kode 1 og fejlen på stderr ved ugyldig fil (gør T007 grøn)
+- [X] T010 [P] Implementér `scripts/fetch-epg.mjs`: kør `npm run grab` i `.epg/` med `--channels=../data/channels.xml --json=../epg-output.json --output=../guide.xml --days=2 --maxConnections=2 --delay=1000`; en fejl i én kilde må ikke stoppe scriptet, men skal logges; scriptet fejler kun, hvis `epg-output.json` ikke bliver skrevet (R1, R4)
+- [X] T011 Implementér `scripts/build-guide.mjs`: læs `epg-output.json`, `data/channels.xml` og den forrige guide (filsti eller URL fra argument; 404 = start tom), og byg `site/data/guide.json` efter flettereglerne i data-model.md, med felterne data-model.md Programoversigt.version, Programoversigt.generatedAt, Programoversigt.channels, Kanal.id, Kanal.name, Kanal.fetchedAt, Kanal.programs, Program.title, Program.start, Program.stop og Program.description; for Program.description gælder den kanoniske afkortning ved et ordskifte med "…"; skriv også `health.json` med tilstand og berørte kanaler efter data-model.md's sundhedstabel; validér mod skemaet med `ajv` før skrivning (gør T008 grøn)
+- [X] T012 [P] Implementér `scripts/report-health.mjs`: læs `health.json` (og en evt. fejlbesked fra build-config), og brug GitHubs REST API med `GITHUB_TOKEN` til at oprette et issue med mærket `datafejl` (opret mærket, hvis det mangler), kommentere på det åbne, eller lukke det, når tilstanden er "Sund" (R5); issueteksten er på dansk og lister kanaler uden friske data
+- [X] T013 Opret `.github/workflows/opdater-og-udgiv.yml` præcis efter workflow-diagrammet i [plan.md](./plan.md#workflow-opdater-og-udgivyml): triggere `schedule` (`17 3,15 * * *`), `push` til `main` på stierne `site/**`, `config/**`, `data/**`, `scripts/**`, og `workflow_dispatch`; jobbet `build` kloner iptv-org/epg fastlåst til et commit-SHA i `.epg/`, henter den forrige guide fra `https://thomais-dk.github.io/tv-overblik/data/guide.json` og uploader `site/` med `actions/upload-pages-artifact@v4`; `deploy` bruger `actions/configure-pages@v5` og `actions/deploy-pages@v4` med `pages: write` og `id-token: write`; `maintain` kører altid (`if: always()`) med `issues: write` og `actions: write`, kalder `report-health.mjs` og genaktiverer workflowen med `gh api -X PUT repos/${{ github.repository }}/actions/workflows/opdater-og-udgiv.yml/enable` (R4); `concurrency` sikrer, at kun én kørsel ad gangen
+- [X] T014 [P] Opret `site/index.html` med `lang="da"`, viewport uden zoom-spærring, `<header>` med de tre knapper fra [contracts/ui.md](./contracts/ui.md#knapper) (synlig tekst + `aria-label` præcis som i tabellen), `<main id="kanaler" aria-live="polite">`, et beskedområde `role="status"` og knappen "Læs alle op" nederst; ES-modulet `js/app.js` indlæses med `type="module"`
+- [X] T015 [P] Opret `site/css/app.css` med CSS-variabler for de to temaer i [contracts/ui.md](./contracts/ui.md#tema), `--tekst: calc(59px * var(--skala, 1))`, knapper på mindst 104 × 104 px (R7), tydelig fokusmarkering, rækkehøjde så højst 5 kanaler fylder iPad-skærmen i stående og liggende format (FR-003), og ingen vandret rulning
+- [X] T016 [P] Implementér `site/js/data.js`: hent `config.json` og `data/guide.json` (`cache: 'no-store'`), anvend data-model.md Kanalliste.theme som `data-tema` på `<html>` og data-model.md Kanalliste.textScale som `--skala`, og returnér kanalerne i rækkefølgen fra data-model.md Kanalliste.channels; kanaler i konfigurationen, der mangler i guiden, får en tom programliste
+- [X] T017 [P] Implementér `site/js/time.js`: `formatTid(iso)` → `"20.00"` i Europe/Copenhagen, `tidSomOrd(iso)` → `"20 nul nul"` til oplæsning ([contracts/ui.md](./contracts/ui.md#oplæsning)), `nu()` der kan overstyres i test via `window.__NU__`, `effektivStop(program, næste)` der bruger næste programs start, når data-model.md Program.stop er null, og `næsteSkift(kanaler, nu)` = det tidligste af næste programslut og næste midnat (R6)
+- [X] T018 [P] Opret testdata til siden i `tests/ui/fixtures/`: `guide.json` med 7 kanaler (én helt uden programmer, ét program uden `stop`, én meget lang titel), `config.json` med 3 favoritter, og en hjælpefunktion `tests/ui/helpers.js`, der ruter `config.json`/`data/guide.json` til testdata, sætter et fast tidspunkt via `window.__NU__` og kan skrue tiden frem
 
 **Checkpoint**: Data kan hentes, flettes, valideres og udgives, og siden har sit skelet. User
 stories kan nu begynde.
@@ -78,13 +78,13 @@ skrift.
 
 ### Tests for User Story 1 ⚠️
 
-- [ ] T019 [P] [US1] Skriv `tests/ui/us1-nu.spec.js`: accepttest 1 og 2 fra spec.md User Story 1, "Ingen oplysninger" for kanalen uden programmer, at en lang titel ombrydes uden vandret rulning, skift ved midnat, beskederne for forældede data (> 24 timer), ingen forbindelse og ingen data fra [contracts/ui.md](./contracts/ui.md#beskeder), og at tryk på en række viser og skjuler beskrivelsen
+- [X] T019 [P] [US1] Skriv `tests/ui/us1-nu.spec.js`: accepttest 1 og 2 fra spec.md User Story 1, "Ingen oplysninger" for kanalen uden programmer, at en lang titel ombrydes uden vandret rulning, skift ved midnat, beskederne for forældede data (> 24 timer), ingen forbindelse og ingen data fra [contracts/ui.md](./contracts/ui.md#beskeder), og at tryk på en række viser og skjuler beskrivelsen
 
 ### Implementation for User Story 1
 
-- [ ] T020 [US1] Implementér `site/js/render.js` → `tegnNu(kanaler, nu)`: én `<article>` pr. kanal med de tre linjer fra [contracts/ui.md](./contracts/ui.md#rækkens-indhold) for visningen "Nu"; nuværende program findes ud fra data-model.md Program.start og `effektivStop()`; tom data-model.md Kanal.programs giver "Ingen oplysninger"; titlen er en `<button>` med `aria-expanded`, der viser data-model.md Program.description under titlen ved tryk (antagelsen i spec.md)
-- [ ] T021 [US1] Implementér `tegnBesked()` i `site/js/render.js`: vis advarslen om forældede data, når data-model.md Programoversigt.generatedAt er mere end 24 timer gammel, "Ingen forbindelse" når hentningen fejler men cachede data findes, og "Programoversigten kunne ikke hentes" uden data, med teksterne fra [contracts/ui.md](./contracts/ui.md#beskeder)
-- [ ] T022 [US1] Implementér `site/js/app.js`: hent data via `data.js`, tegn visningen "Nu", sæt én timer til `næsteSkift()` og tegn igen ved udløb, ved `visibilitychange` og ved midnat (FR-005, R6); hentningsfejl sendes til `tegnBesked()` (gør T019 grøn)
+- [X] T020 [US1] Implementér `site/js/render.js` → `tegnNu(kanaler, nu)`: én `<article>` pr. kanal med de tre linjer fra [contracts/ui.md](./contracts/ui.md#rækkens-indhold) for visningen "Nu"; nuværende program findes ud fra data-model.md Program.start og `effektivStop()`; tom data-model.md Kanal.programs giver "Ingen oplysninger"; titlen er en `<button>` med `aria-expanded`, der viser data-model.md Program.description under titlen ved tryk (antagelsen i spec.md)
+- [X] T021 [US1] Implementér `tegnBesked()` i `site/js/render.js`: vis advarslen om forældede data, når data-model.md Programoversigt.generatedAt er mere end 24 timer gammel, "Ingen forbindelse" når hentningen fejler men cachede data findes, og "Programoversigten kunne ikke hentes" uden data, med teksterne fra [contracts/ui.md](./contracts/ui.md#beskeder)
+- [X] T022 [US1] Implementér `site/js/app.js`: hent data via `data.js`, tegn visningen "Nu", sæt én timer til `næsteSkift()` og tegn igen ved udløb, ved `visibilitychange` og ved midnat (FR-005, R6); hentningsfejl sendes til `tegnBesked()` (gør T019 grøn)
 
 **Checkpoint**: User Story 1 virker for sig og kan udgives som MVP.
 
@@ -102,12 +102,12 @@ kaldes.
 
 ### Tests for User Story 2 ⚠️
 
-- [ ] T023 [P] [US2] Skriv `tests/ui/us2-oplaesning.spec.js` med en falsk `window.speechSynthesis` (`getVoices`, `speak`, `cancel`, `onvoiceschanged`): accepttest 1 og 2 fra spec.md User Story 2, oplæsningsteksten præcis som i [contracts/ui.md](./contracts/ui.md#oplæsning), knappen skifter mellem 🔊 og ⏹ med de rigtige `aria-label`, "Læs alle op" læser rækkerne i rækkefølge (FR-011), og uden dansk stemme er knapperne deaktiverede med "Dansk stemme mangler" (R8)
+- [X] T023 [P] [US2] Skriv `tests/ui/us2-oplaesning.spec.js` med en falsk `window.speechSynthesis` (`getVoices`, `speak`, `cancel`, `onvoiceschanged`): accepttest 1 og 2 fra spec.md User Story 2, oplæsningsteksten præcis som i [contracts/ui.md](./contracts/ui.md#oplæsning), knappen skifter mellem 🔊 og ⏹ med de rigtige `aria-label`, "Læs alle op" læser rækkerne i rækkefølge (FR-011), og uden dansk stemme er knapperne deaktiverede med "Dansk stemme mangler" (R8)
 
 ### Implementation for User Story 2
 
-- [ ] T024 [US2] Implementér `site/js/speech.js`: `findDanskStemme()` (vent på `voiceschanged`, foretræk en stemme med `lang` der starter med `da`), `læsOp(tekster, onSlut)` der lægger en `SpeechSynthesisUtterance` pr. tekst i kø med `lang = 'da-DK'`, `stop()` der kalder `cancel()`, og `tekstForRække(kanal, program)` efter [contracts/ui.md](./contracts/ui.md#oplæsning) med `tidSomOrd()` fra `time.js`
-- [ ] T025 [US2] Tilføj læs-op-knappen pr. række i `site/js/render.js` og kobl den og "Læs alle op" til `speech.js` i `site/js/app.js`; oplæsning startes kun direkte i tryk-handleren (krav i iOS, R8), og kun én oplæsning kører ad gangen (gør T023 grøn)
+- [X] T024 [US2] Implementér `site/js/speech.js`: `findDanskStemme()` (vent på `voiceschanged`, foretræk en stemme med `lang` der starter med `da`), `læsOp(tekster, onSlut)` der lægger en `SpeechSynthesisUtterance` pr. tekst i kø med `lang = 'da-DK'`, `stop()` der kalder `cancel()`, og `tekstForRække(kanal, program)` efter [contracts/ui.md](./contracts/ui.md#oplæsning) med `tidSomOrd()` fra `time.js`
+- [X] T025 [US2] Tilføj læs-op-knappen pr. række i `site/js/render.js` og kobl den og "Læs alle op" til `speech.js` i `site/js/app.js`; oplæsning startes kun direkte i tryk-handleren (krav i iOS, R8), og kun én oplæsning kører ad gangen (gør T023 grøn)
 
 **Checkpoint**: User Story 1 og 2 virker begge.
 
@@ -124,11 +124,11 @@ kanaler", og alle 7 vises; genindlæs, og siden er tilbage i den lille visning.
 
 ### Tests for User Story 3 ⚠️
 
-- [ ] T026 [P] [US3] Skriv `tests/ui/us3-visninger.spec.js`: accepttest 1-5 fra spec.md User Story 3; accepttest 5 køres ved at skifte `config.json` i testdata og genindlæse; tjek at knappens synlige tekst og `aria-label` skifter som i [contracts/ui.md](./contracts/ui.md#knapper)
+- [X] T026 [P] [US3] Skriv `tests/ui/us3-visninger.spec.js`: accepttest 1-5 fra spec.md User Story 3; accepttest 5 køres ved at skifte `config.json` i testdata og genindlæse; tjek at knappens synlige tekst og `aria-label` skifter som i [contracts/ui.md](./contracts/ui.md#knapper)
 
 ### Implementation for User Story 3
 
-- [ ] T027 [US3] Tilføj tilstanden `udvalg` (`mine`/`alle`, start `mine`, kun i hukommelsen) i `site/js/app.js` efter [data-model.md](./data-model.md#visningens-tilstand-kun-i-browserens-hukommelse); i `mine` vises kanalerne fra data-model.md Kanalliste.favorites i deres rækkefølge, i `alle` kanalerne fra data-model.md Kanalliste.channels; kobl udvalgsknappen og opdatér dens tekst og `aria-label` (FR-007, gør T026 grøn)
+- [X] T027 [US3] Tilføj tilstanden `udvalg` (`mine`/`alle`, start `mine`, kun i hukommelsen) i `site/js/app.js` efter [data-model.md](./data-model.md#visningens-tilstand-kun-i-browserens-hukommelse); i `mine` vises kanalerne fra data-model.md Kanalliste.favorites i deres rækkefølge, i `alle` kanalerne fra data-model.md Kanalliste.channels; kobl udvalgsknappen og opdatér dens tekst og `aria-label` (FR-007, gør T026 grøn)
 
 **Checkpoint**: Alle P1-stories virker. Det er første version, der kan gives til moren.
 
@@ -143,11 +143,11 @@ kanaler", og alle 7 vises; genindlæs, og siden er tilbage i den lille visning.
 
 ### Tests for User Story 4 ⚠️
 
-- [ ] T028 [P] [US4] Skriv `tests/ui/us4-senere.spec.js`: accepttest 1 og 2 fra spec.md User Story 4, rækkens indhold for "Senere" efter [contracts/ui.md](./contracts/ui.md#rækkens-indhold), og at oplæsningen i "Senere" læser de næste programmer
+- [X] T028 [P] [US4] Skriv `tests/ui/us4-senere.spec.js`: accepttest 1 og 2 fra spec.md User Story 4, rækkens indhold for "Senere" efter [contracts/ui.md](./contracts/ui.md#rækkens-indhold), og at oplæsningen i "Senere" læser de næste programmer
 
 ### Implementation for User Story 4
 
-- [ ] T029 [US4] Implementér `tegnSenere(kanaler, nu)` i `site/js/render.js` (de næste 3 programmer efter det nuværende, ud fra data-model.md Program.start, med starttid og titel) og tilstanden `tid` (`nu`/`senere`, start `nu`) med knapperne "Nu" og "Senere" i `site/js/app.js`; udvid `tekstForRække()` i `site/js/speech.js` til "Senere" (FR-006, gør T028 grøn)
+- [X] T029 [US4] Implementér `tegnSenere(kanaler, nu)` i `site/js/render.js` (de næste 3 programmer efter det nuværende, ud fra data-model.md Program.start, med starttid og titel) og tilstanden `tid` (`nu`/`senere`, start `nu`) med knapperne "Nu" og "Senere" i `site/js/app.js`; udvid `tekstForRække()` i `site/js/speech.js` til "Senere" (FR-006, gør T028 grøn)
 
 **Checkpoint**: User Story 1-4 virker.
 
@@ -162,11 +162,11 @@ tidsorden.
 
 ### Tests for User Story 5 ⚠️
 
-- [ ] T030 [P] [US5] Skriv `tests/ui/us5-i-morgen.spec.js`: accepttest 1 fra spec.md User Story 5, at "I morgen" kun vises i "Senere", og at "Nu" fører tilbage til i dag
+- [X] T030 [P] [US5] Skriv `tests/ui/us5-i-morgen.spec.js`: accepttest 1 fra spec.md User Story 5, at "I morgen" kun vises i "Senere", og at "Nu" fører tilbage til i dag
 
 ### Implementation for User Story 5
 
-- [ ] T031 [US5] Tilføj tilstanden `dag` (`i dag`/`i morgen`) og knappen "I morgen" (synlig tekst "I morgen", `aria-label` "Vis programmerne for i morgen", mindst 104 × 104 px) i `site/js/app.js` og `site/js/render.js`; i morgen = programmer med data-model.md Program.start mellem næste midnat og midnatten efter, i Europe/Copenhagen (gør T030 grøn)
+- [X] T031 [US5] Tilføj tilstanden `dag` (`i dag`/`i morgen`) og knappen "I morgen" (synlig tekst "I morgen", `aria-label` "Vis programmerne for i morgen", mindst 104 × 104 px) i `site/js/app.js` og `site/js/render.js`; i morgen = programmer med data-model.md Program.start mellem næste midnat og midnatten efter, i Europe/Copenhagen (gør T030 grøn)
 
 **Checkpoint**: Alle user stories virker.
 
@@ -176,10 +176,10 @@ tidsorden.
 
 **Purpose**: Hjemmeskærm, brug uden net, tilgængelighedstjek, dokumentation og validering
 
-- [ ] T032 [P] Opret `site/manifest.webmanifest` (`name` "Tv-overblik", `short_name` "Tv", `lang` "da", `display` "standalone", `start_url` "./", farver fra lyst tema) og ikonerne `site/icons/icon-192.png`, `icon-512.png` og `apple-touch-icon.png` (180 px, stort "TV" med høj kontrast); tilføj `<link rel="manifest">`, `<link rel="apple-touch-icon">` og `apple-mobile-web-app-title` i `site/index.html` (FR-018, R9)
-- [ ] T033 [P] Implementér `site/sw.js` (cache først for siden, netværk først med cache som reserve for `data/guide.json` og `config.json`) og registrér den i `site/js/app.js`; brug af cachede data skal udløse beskeden "Ingen forbindelse" via `tegnBesked()` (R9)
-- [ ] T034 [P] Skriv `tests/ui/tilgaengelighed.spec.js`: kør `@axe-core/playwright` med WCAG 2.2 AAA-reglerne på alle tilstande i begge temaer (inkl. kontrast ≥ 7:1), tjek at alle knapper måler mindst 104 × 104 px og at brødtekst er mindst 59 px ved `textScale` 1,0 (R7), og at der aldrig er vandret rulning
-- [ ] T035 [P] Udvid `README.md` med en dansk vejledning til administratoren: rette `config/tv-overblik.yaml` på GitHub, læse og lukke et `datafejl`-issue, lægge siden på iPad'ens hjemmeskærm og installere en dansk stemme ([quickstart.md](./quickstart.md) trin 5), samt hvor siden ligger
+- [X] T032 [P] Opret `site/manifest.webmanifest` (`name` "Tv-overblik", `short_name` "Tv", `lang` "da", `display` "standalone", `start_url` "./", farver fra lyst tema) og ikonerne `site/icons/icon-192.png`, `icon-512.png` og `apple-touch-icon.png` (180 px, stort "TV" med høj kontrast); tilføj `<link rel="manifest">`, `<link rel="apple-touch-icon">` og `apple-mobile-web-app-title` i `site/index.html` (FR-018, R9)
+- [X] T033 [P] Implementér `site/sw.js` (cache først for siden, netværk først med cache som reserve for `data/guide.json` og `config.json`) og registrér den i `site/js/app.js`; brug af cachede data skal udløse beskeden "Ingen forbindelse" via `tegnBesked()` (R9)
+- [X] T034 [P] Skriv `tests/ui/tilgaengelighed.spec.js`: kør `@axe-core/playwright` med WCAG 2.2 AAA-reglerne på alle tilstande i begge temaer (inkl. kontrast ≥ 7:1), tjek at alle knapper måler mindst 104 × 104 px og at brødtekst er mindst 59 px ved `textScale` 1,0 (R7), og at der aldrig er vandret rulning
+- [X] T035 [P] Udvid `README.md` med en dansk vejledning til administratoren: rette `config/tv-overblik.yaml` på GitHub, læse og lukke et `datafejl`-issue, lægge siden på iPad'ens hjemmeskærm og installere en dansk stemme ([quickstart.md](./quickstart.md) trin 5), samt hvor siden ligger
 - [ ] T036 Sæt GitHub Pages-kilden til "GitHub Actions" (Settings → Pages), kør workflowen manuelt, og gennemfør [quickstart.md](./quickstart.md) trin 1-4, herunder den fremprovokerede konfigurationsfejl, der skal oprette og senere lukke et `datafejl`-issue; ret fejl i kanalkoblingen, hvis færre end 40 af 45 kanaler får programmer
 - [ ] T037 Gennemfør [quickstart.md](./quickstart.md) trin 5 på morens iPad sammen med hende (administratoren), og skriv den bedste kombination af `tema` og `skriftstoerrelse` samt hendes faktiske `mine_kanaler` ind i `config/tv-overblik.yaml`
 

@@ -1,0 +1,19 @@
+{
+ "version": 1,
+ "favorites": [
+  "tv2",
+  "dr1",
+  "kanal4"
+ ],
+ "channels": [
+  "dr1",
+  "dr2",
+  "tv2",
+  "tv3",
+  "kanal4",
+  "kanal5",
+  "6eren"
+ ],
+ "theme": "light",
+ "textScale": 1
+}

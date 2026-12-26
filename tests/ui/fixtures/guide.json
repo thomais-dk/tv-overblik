@@ -1,0 +1,138 @@
+{
+ "version": 1,
+ "generatedAt": "2026-12-26T15:17:00.000Z",
+ "channels": [
+  {
+   "id": "dr1",
+   "name": "DR1",
+   "fetchedAt": "2026-12-26T15:17:00.000Z",
+   "programs": [
+    {
+     "title": "TV-Avisen",
+     "start": "2026-12-26T18:00:00.000Z",
+     "stop": "2026-12-26T18:30:00.000Z",
+     "description": null
+    },
+    {
+     "title": "Aftenshowet",
+     "start": "2026-12-26T18:30:00.000Z",
+     "stop": "2026-12-26T19:00:00.000Z",
+     "description": "Live fra København med aftenens gæster."
+    },
+    {
+     "title": "Matador",
+     "start": "2026-12-26T19:00:00.000Z",
+     "stop": "2026-12-26T20:00:00.000Z",
+     "description": null
+    },
+    {
+     "title": "Kriminalkommissær Barnaby",
+     "start": "2026-12-26T20:00:00.000Z",
+     "stop": "2026-12-26T21:30:00.000Z",
+     "description": null
+    },
+    {
+     "title": "Deadline",
+     "start": "2026-12-26T21:30:00.000Z",
+     "stop": "2026-12-26T22:00:00.000Z",
+     "description": null
+    },
+    {
+     "title": "Morgenhyrderne",
+     "start": "2026-12-27T05:00:00.000Z",
+     "stop": "2026-12-27T08:00:00.000Z",
+     "description": null
+    },
+    {
+     "title": "Søndagsfilm",
+     "start": "2026-12-27T19:00:00.000Z",
+     "stop": "2026-12-27T21:00:00.000Z",
+     "description": null
+    }
+   ]
+  },
+  {
+   "id": "dr2",
+   "name": "DR2",
+   "fetchedAt": "2026-12-26T15:17:00.000Z",
+   "programs": [
+    {
+     "title": "Dokumania: En meget lang titel om noget, der aldrig ser ud til at ende, og som bliver ved og ved",
+     "start": "2026-12-26T18:00:00.000Z",
+     "stop": "2026-12-26T19:15:00.000Z",
+     "description": null
+    },
+    {
+     "title": "Detektor",
+     "start": "2026-12-26T19:15:00.000Z",
+     "stop": "2026-12-26T19:45:00.000Z",
+     "description": null
+    }
+   ]
+  },
+  {
+   "id": "tv2",
+   "name": "TV 2",
+   "fetchedAt": "2026-12-26T15:17:00.000Z",
+   "programs": [
+    {
+     "title": "Vild med dans",
+     "start": "2026-12-26T18:00:00.000Z",
+     "stop": null,
+     "description": null
+    },
+    {
+     "title": "Nyhederne",
+     "start": "2026-12-26T20:00:00.000Z",
+     "stop": "2026-12-26T20:30:00.000Z",
+     "description": null
+    }
+   ]
+  },
+  {
+   "id": "tv3",
+   "name": "TV3",
+   "fetchedAt": "2026-12-26T15:17:00.000Z",
+   "programs": [
+    {
+     "title": "Paradise Hotel",
+     "start": "2026-12-26T18:00:00.000Z",
+     "stop": "2026-12-26T19:00:00.000Z",
+     "description": null
+    }
+   ]
+  },
+  {
+   "id": "kanal4",
+   "name": "Kanal 4",
+   "fetchedAt": null,
+   "programs": []
+  },
+  {
+   "id": "kanal5",
+   "name": "Kanal 5",
+   "fetchedAt": "2026-12-26T15:17:00.000Z",
+   "programs": [
+    {
+     "title": "Politijagt",
+     "start": "2026-12-26T18:00:00.000Z",
+     "stop": "2026-12-26T19:00:00.000Z",
+     "description": null
+    }
+   ]
+  },
+  {
+   "id": "6eren",
+   "name": "6'eren",
+   "fetchedAt": "2026-12-26T15:17:00.000Z",
+   "programs": [
+    {
+     "title": "Ice Road Truckers",
+     "start": "2026-12-26T18:00:00.000Z",
+     "stop": "2026-12-26T19:00:00.000Z",
+     "description": null
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<channels>
+  <channel site="allente.dk" site_id="30001" lang="da" xmltv_id="dr1">DR1</channel>
+  <channel site="allente.dk" site_id="30002" lang="da" xmltv_id="dr2">DR2</channel>
+  <channel site="allente.dk" site_id="30003" lang="da" xmltv_id="tv2">TV 2</channel>
+  <channel site="allente.dk" site_id="30007" lang="da" xmltv_id="tv3">TV3</channel>
+  <channel site="allente.dk" site_id="30004" lang="da" xmltv_id="kanal4">Kanal 4</channel>
+  <channel site="allente.dk" site_id="30006" lang="da" xmltv_id="6eren">6&apos;eren</channel>
+</channels>

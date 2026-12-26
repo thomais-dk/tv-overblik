@@ -45,7 +45,7 @@ fokusmarkering.
 | Udvalg | "Alle kanaler" / "Mine kanaler" | "Vis alle kanaler" / "Vis kun mine kanaler" | Skifter udvalg |
 | Læs op (pr. kanal) | 🔊 | "Læs op: {kanal}" | Læser kanalens række op, se nedenfor |
 | Stop | ⏹ (erstatter 🔊 under oplæsning) | "Stop oplæsning" | `speechSynthesis.cancel()` |
-| Læs alle op | "Læs alle op" | "Læs alle programmer på skærmen op" | Læser rækkerne efter hinanden (FR-011) |
+| Læs alle op | "Læs alle op" | "Læs alle op, alle programmer på skærmen" | Læser rækkerne efter hinanden (FR-011) |
 | Program (tryk på rækken) | – | "{titel}, vis beskrivelse" | Viser/skjuler beskrivelsen under titlen |
 
 ## Rækkens indhold

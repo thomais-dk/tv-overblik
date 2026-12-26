@@ -1,0 +1,68 @@
+# Tv-overblik: indstillinger
+# Ret filen direkte på GitHub (blyanten øverst til højre), og tryk "Commit changes".
+# Siden opdateres et par minutter efter, at du har gemt.
+# Laver du en fejl, bliver siden ikke ændret, og du får et issue med "datafejl", der forklarer fejlen.
+
+# Kanalerne i den lille visning ("Mine kanaler"), i den rækkefølge de skal stå.
+# Højst 10. Brug id'erne fra listen "alle_kanaler" nedenfor.
+mine_kanaler:
+  - dr1
+  - dr2
+  - tv2
+  - tv2-news
+  - tv3
+
+# Farver: "lys" (sort tekst på lys baggrund) eller "mørk" (lys tekst på mørk baggrund).
+tema: lys
+
+# Skriftstørrelse: 1.0 svarer til 32 punkt på en almindelig iPad. Tilladt fra 0.8 til 1.6.
+skriftstoerrelse: 1.0
+
+# Alle kanaler i den udvidede visning ("Alle kanaler"), i den rækkefølge de skal stå.
+# Slet en linje for at skjule en kanal. Flyt linjer for at ændre rækkefølgen.
+alle_kanaler:
+  - dr1              # DR1
+  - dr2              # DR2
+  - dr-ramasjang     # DR Ramasjang
+  - tv2              # TV 2
+  - tv2-charlie      # TV 2 Charlie
+  - tv2-news         # TV 2 News
+  - tv2-fri          # TV 2 Fri
+  - tv2-sport        # TV 2 Sport
+  - tv2-sport-x      # TV 2 Sport X
+  - tv3              # TV3
+  - tv3plus          # TV3+
+  - tv3-puls         # TV3 Puls
+  - tv3-max          # TV3 Max
+  - tv3-sport        # TV3 Sport
+  - kanal4           # Kanal 4
+  - kanal5           # Kanal 5
+  - 6eren            # 6'eren
+  - canal9           # Canal 9
+  - dk4              # dk4
+  - sport-live       # Sport Live
+  - discovery        # Discovery Channel
+  - history          # History Channel
+  - mtv              # MTV
+  - eurosport1       # Eurosport 1
+  - eurosport2       # Eurosport 2
+  - cartoon-network  # Cartoon Network
+  - nickelodeon      # Nickelodeon
+  - nick-jr          # Nickelodeon Jr.
+  - cnn              # CNN
+  - bbc-nordic       # BBC Nordic
+  - svt1             # SVT1
+  - svt2             # SVT2
+  - tv4              # TV4
+  - nrk1             # NRK1
+  - ard              # ARD
+  - zdf              # ZDF
+  - rtl              # RTL
+  - tv2-echo         # TV 2 Echo
+  - tv2-norge        # TV 2 Norge
+  - disney-channel   # Disney Channel
+  - prosieben        # ProSieben
+  - sat1             # Sat.1
+  - ndr              # NDR
+  - france24         # France 24 English
+  - disney-junior    # Disney Junior

@@ -1,0 +1,208 @@
+/* Tv-overblik
+   Størrelser: research.md R7 (132 CSS-px pr. tomme på en almindelig iPad)
+     brødtekst 32 pt  = 59 px  × skriftstørrelse
+     knapper   2 cm   = 104 px minimum
+   Farver: contracts/ui.md "Tema" (kontrast over 7:1 i begge temaer) */
+
+:root {
+  --skala: 1;
+  --tekst: calc(59px * var(--skala));
+  --knap: 104px;
+  --luft: 24px;
+  --forgrund: #000000;
+  --baggrund: #fffff5;
+  --streg: #000000;
+  --daempet: #2b2b2b;      /* 13,9:1 på baggrunden */
+  --fremhaev: #00316e;     /* 12,8:1 på baggrunden */
+  --fokus: #b30000;
+  --knap-baggrund: #000000;
+  --knap-tekst: #fffff5;
+  --besked-baggrund: #fff3b0;
+}
+
+:root[data-tema="dark"] {
+  --forgrund: #fffff5;
+  --baggrund: #000000;
+  --streg: #fffff5;
+  --daempet: #e6e6dc;
+  --fremhaev: #ffe066;
+  --fokus: #ff8080;
+  --knap-baggrund: #fffff5;
+  --knap-tekst: #000000;
+  --besked-baggrund: #3a3000;
+}
+
+* { box-sizing: border-box; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--baggrund);
+  color: var(--forgrund);
+  font-family: -apple-system, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+  font-size: var(--tekst);
+  line-height: 1.2;
+  overflow-x: hidden;
+  overflow-wrap: anywhere;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  font: inherit;
+  font-weight: 700;
+  min-width: var(--knap);
+  min-height: var(--knap);
+  padding: 0 calc(var(--luft) * 1.2);
+  border: 4px solid var(--streg);
+  border-radius: 20px;
+  background: var(--baggrund);
+  color: var(--forgrund);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+button[aria-pressed="true"] {
+  background: var(--knap-baggrund);
+  color: var(--knap-tekst);
+}
+
+button:disabled {
+  opacity: 1;
+  border-style: dashed;
+  cursor: not-allowed;
+}
+
+button:focus-visible {
+  outline: 8px solid var(--fokus);
+  outline-offset: 4px;
+}
+
+/* Topbjælke */
+.topbjaelke {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: var(--baggrund);
+  border-bottom: 4px solid var(--streg);
+  padding: var(--luft);
+  padding-top: max(var(--luft), env(safe-area-inset-top));
+}
+
+.topbjaelke nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--luft);
+  align-items: center;
+}
+
+.topbjaelke .udvalg { margin-left: auto; }
+
+/* Beskeder */
+#besked:empty { display: none; }
+
+#besked {
+  margin: var(--luft);
+  padding: var(--luft);
+  border: 4px solid var(--streg);
+  border-radius: 20px;
+  background: var(--besked-baggrund);
+  color: var(--forgrund);
+  font-weight: 700;
+}
+
+#besked p { margin: 0; }
+
+/* Kanalrækker */
+main { padding: 0 var(--luft); }
+
+.indlaeser { margin: var(--luft) 0; }
+
+.kanal {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--luft);
+  align-items: start;
+  padding: var(--luft) 0;
+  border-bottom: 3px solid var(--streg);
+}
+
+.kanal-navn {
+  margin: 0;
+  font-size: 1em;
+  font-weight: 800;
+  color: var(--fremhaev);
+}
+
+.titel {
+  display: block;
+  width: 100%;
+  min-height: 0;
+  margin: 0.1em 0 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: var(--forgrund);
+  font-weight: 700;
+  text-align: left;
+}
+
+.titel[aria-expanded="true"] { text-decoration: underline; text-decoration-thickness: 4px; }
+
+.tid, .ingen-data {
+  margin: 0.1em 0 0;
+  color: var(--daempet);
+  font-weight: 400;
+}
+
+.beskrivelse {
+  margin: 0.3em 0 0;
+  font-weight: 400;
+}
+
+.senere-liste {
+  margin: 0.1em 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.senere-liste li { margin: 0.15em 0; }
+
+.senere-liste .klokken {
+  display: inline-block;
+  min-width: 3.2em;
+  color: var(--daempet);
+  font-weight: 400;
+}
+
+.laes-op {
+  font-size: 0.9em;
+  padding: 0;
+  width: var(--knap);
+  height: var(--knap);
+}
+
+.laes-op.ingen-stemme {
+  width: auto;
+  font-size: 0.5em;
+  padding: 0 var(--luft);
+  max-width: 6em;
+}
+
+/* Bundbjælke */
+.bundbjaelke {
+  display: flex;
+  justify-content: center;
+  padding: calc(var(--luft) * 2) var(--luft);
+  padding-bottom: max(calc(var(--luft) * 2), env(safe-area-inset-bottom));
+}
+
+.bundbjaelke button { width: min(100%, 12em); }
+
+@media (prefers-reduced-motion: reduce) {
+  * { scroll-behavior: auto !important; transition: none !important; }
+}

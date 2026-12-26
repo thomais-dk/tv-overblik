@@ -1,0 +1,142 @@
+# Henter programdata, bygger siden og udgiver den på GitHub Pages.
+# Plan: specs/001-tv-overblik/plan.md (afsnittet "Workflow: opdater-og-udgiv.yml")
+name: Opdater og udgiv
+
+on:
+  schedule:
+    # 03:17 og 15:17 UTC. Ikke hel time, fordi GitHub kan forsinke kørsler der (research.md R3).
+    - cron: '17 3,15 * * *'
+  push:
+    branches: [main]
+    paths:
+      - 'site/**'
+      - 'config/**'
+      - 'data/**'
+      - 'scripts/**'
+      - 'tests/**'
+      - 'package*.json'
+      - '.github/workflows/opdater-og-udgiv.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: opdater-og-udgiv
+  cancel-in-progress: false
+
+env:
+  # iptv-org/epg fastlåst til et commit, så en ændring hos dem ikke uventet ødelægger hentningen.
+  EPG_REPO: https://github.com/iptv-org/epg.git
+  EPG_COMMIT: 793ca78b70cf95efdc0dbd6a29049a512a218818
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: read
+    outputs:
+      ok: ${{ steps.result.outputs.ok }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Valider konfigurationen
+        id: config
+        run: npm run build-config
+
+      - name: Test af datascripts
+        if: github.event_name != 'schedule'
+        run: npm test
+
+      - name: Hent iptv-org/epg
+        run: |
+          git init -q .epg
+          git -C .epg remote add origin "$EPG_REPO"
+          git -C .epg fetch -q --depth 1 origin "$EPG_COMMIT"
+          git -C .epg checkout -q FETCH_HEAD
+          npm ci --prefix .epg --no-audit --no-fund
+
+      - name: Hent programdata
+        continue-on-error: true
+        run: npm run fetch-epg
+
+      - uses: actions/configure-pages@v5
+        id: pages
+
+      - name: Byg guide.json (fletter med den udgivne udgave)
+        run: npm run build-guide -- epg-output.json "${{ steps.pages.outputs.base_url }}/data/guide.json"
+
+      - name: Test af siden (WebKit, iPad)
+        if: github.event_name != 'schedule'
+        run: |
+          npx playwright install --with-deps webkit
+          npm run test:ui
+
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: site
+
+      - id: result
+        run: echo "ok=true" >> "$GITHUB_OUTPUT"
+
+      - name: Gem rapport til næste job
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rapport
+          path: |
+            health.json
+            config-error.txt
+          if-no-files-found: ignore
+          retention-days: 3
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@v4
+        id: deployment
+
+  maintain:
+    needs: [build, deploy]
+    if: always()
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write
+      actions: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: rapport
+
+      - name: Opret, opdater eller luk datafejl-issue
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          BUILD_RESULT: ${{ needs.build.result == 'success' && needs.deploy.result == 'success' && 'success' || 'failure' }}
+        run: node scripts/report-health.mjs
+
+      - name: Hold den planlagte kørsel aktiv (research.md R4)
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh api -X PUT "repos/${{ github.repository }}/actions/workflows/opdater-og-udgiv.yml/enable"

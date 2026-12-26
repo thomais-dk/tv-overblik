@@ -1,0 +1,63 @@
+{
+ "version": 1,
+ "generatedAt": "2026-12-26T05:00:00Z",
+ "channels": [
+  {
+   "id": "dr1",
+   "name": "DR1",
+   "fetchedAt": "2026-12-26T05:00:00Z",
+   "programs": [
+    {
+     "title": "Gammel morgen",
+     "start": "2026-12-26T06:00:00Z",
+     "stop": "2026-12-26T07:00:00Z",
+     "description": null
+    },
+    {
+     "title": "Eftermiddag",
+     "start": "2026-12-26T15:30:00Z",
+     "stop": "2026-12-26T16:30:00Z",
+     "description": null
+    },
+    {
+     "title": "Erstattes",
+     "start": "2026-12-26T17:30:00Z",
+     "stop": "2026-12-26T18:30:00Z",
+     "description": null
+    }
+   ]
+  },
+  {
+   "id": "tv2",
+   "name": "TV 2",
+   "fetchedAt": "2026-12-26T05:00:00Z",
+   "programs": []
+  },
+  {
+   "id": "tv3",
+   "name": "TV3",
+   "fetchedAt": "2026-12-26T05:00:00Z",
+   "programs": [
+    {
+     "title": "Paradise Hotel",
+     "start": "2026-12-26T17:00:00Z",
+     "stop": "2026-12-26T18:00:00Z",
+     "description": null
+    }
+   ]
+  },
+  {
+   "id": "kanal4",
+   "name": "Kanal 4",
+   "fetchedAt": "2026-12-25T11:00:00Z",
+   "programs": [
+    {
+     "title": "Gammelt program",
+     "start": "2026-12-25T11:00:00Z",
+     "stop": "2026-12-25T12:00:00Z",
+     "description": null
+    }
+   ]
+  }
+ ]
+}

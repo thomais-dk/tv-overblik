@@ -1,0 +1,11 @@
+# kommentar
+mine_kanaler:
+  - tv2
+  - dr1
+tema: mørk
+skriftstoerrelse: 1.2
+alle_kanaler:
+  - dr1
+  - dr2
+  - tv2   # TV 2
+  - tv3

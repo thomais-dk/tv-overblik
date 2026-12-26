@@ -1,0 +1,13 @@
+node_modules/
+.epg/
+epg-output.json
+guide.xml
+health.json
+config-error.txt
+site/data/
+site/config.json
+test-results/
+playwright-report/
+*.log
+.env*
+.DS_Store
