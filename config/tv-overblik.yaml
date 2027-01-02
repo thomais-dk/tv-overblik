@@ -15,8 +15,16 @@ mine_kanaler:
 # Farver: "lys" (sort tekst på lys baggrund) eller "mørk" (lys tekst på mørk baggrund).
 tema: lys
 
-# Skriftstørrelse: 1.0 svarer til 32 punkt på en almindelig iPad. Tilladt fra 0.8 til 1.6.
-skriftstoerrelse: 1.0
+# Skriftstørrelse: 1.0 svarer til 32 punkt på en almindelig iPad. Tilladt fra 0.8 til 3.0.
+skriftstoerrelse: 2.0
+
+# Visning: "stor" viser én kanal ad gangen, der fylder skærmen. Tryk hvor som helst på kanalen
+# for at få den læst op, og skift kanal med "Forrige" og "Næste".
+# "liste" viser flere kanaler under hinanden.
+visning: stor
+
+# Læs den nye kanal op, når der trykkes "Forrige" eller "Næste": ja eller nej.
+laes_op_ved_skift: ja
 
 # Alle kanaler i den udvidede visning ("Alle kanaler"), i den rækkefølge de skal stå.
 # Slet en linje for at skjule en kanal. Flyt linjer for at ændre rækkefølgen.

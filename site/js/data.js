@@ -1,7 +1,7 @@
 // Indlæser config.json og data/guide.json (contracts/config.md, contracts/guide.schema.json).
 // Felter: data-model.md Kanalliste.theme, .textScale, .channels, .favorites
 
-const STANDARD_KONFIG = { version: 1, favorites: [], channels: [], theme: 'light', textScale: 1 };
+const STANDARD_KONFIG = { version: 1, favorites: [], channels: [], theme: 'light', textScale: 1, layout: 'list', readOnChange: false };
 
 async function hentJson(url) {
   const res = await fetch(url, { cache: 'no-store' });
@@ -13,7 +13,7 @@ export function anvendTema(config) {
   const root = document.documentElement;
   root.dataset.tema = config.theme === 'dark' ? 'dark' : 'light';
   const skala = Number(config.textScale);
-  root.style.setProperty('--skala', Number.isFinite(skala) && skala >= 0.8 && skala <= 1.6 ? skala : 1);
+  root.style.setProperty('--skala', Number.isFinite(skala) && skala >= 0.8 && skala <= 3 ? skala : 1);
   const meta = document.querySelector('meta[name="theme-color"]');
   if (meta) meta.content = config.theme === 'dark' ? '#000000' : '#FFFFF5';
 }
@@ -33,6 +33,7 @@ export async function hentData() {
     // Uden konfiguration vises alle kanaler fra guiden.
   }
   anvendTema(config);
+  document.documentElement.dataset.visning = config.layout === 'big' ? 'stor' : 'liste';
 
   let guide = null;
   let fejl = null;

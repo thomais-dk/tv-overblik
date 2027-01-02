@@ -85,3 +85,29 @@ Uden dansk stemme: Læs op-knapperne er deaktiverede og har teksten "Dansk stemm
 | `dark` | #FFFFF5 | #000000 | ≥ 7:1 (WCAG AAA) |
 
 Grundstørrelse for brødtekst: `59px × textScale` (R7).
+
+## Stor visning (`layout: "big"`, User Story 6)
+
+```text
+┌──────────────────────────────────────┐
+│ [ Nu ] [ Senere ]     [ Alle kanaler ]│  ← topbjælke, fast størrelse (skaleres ikke)
+├──────────────────────────────────────┤
+│                                       │
+│   DR1                                 │  ← hele fladen er én knap: læs op
+│   Aftenshowet                         │
+│   slutter 20.00                       │
+│                              🔊 2 / 5 │
+├──────────────────────────────────────┤
+│ [  ◀ Forrige  ]   [   Næste ▶   ]     │  ← hver ≥ 50 % bredde, ≥ 160 px høj
+└──────────────────────────────────────┘
+```
+
+| Element | Regel |
+| --- | --- |
+| Kanalflade | `<button>` med `aria-label` "Læs op: {kanal}" / "Stop oplæsning". Tekst: `--tekst × 1.25` for titlen, `--tekst` for kanalen og `--tekst × 0.9` for tiden. Lange ord deles med bindestreg (`hyphens: auto`, `lang="da"`), aldrig midt i ordet uden bindestreg |
+| Placering | "{nr} / {antal}" nederst i fladen, fx "2 / 5" |
+| Forrige / Næste | Synlig tekst "◀ Forrige" / "Næste ▶", `aria-label` "Forrige kanal" / "Næste kanal". Går rundt. Skjules, når der kun er én kanal |
+| Topbjælke | Skaleres ikke med `textScale`: 44 px i stor visning, så den står på én linje også i stående format |
+| Senere | Fladen viser de næste 3 programmer under hinanden og kan rulles lodret |
+| Læs alle op | Skjules i stor visning. Kanalfladen gør det samme for den viste kanal |
+| Skift af udvalg eller tid | Nulstiller til første kanal |

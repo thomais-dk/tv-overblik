@@ -16,7 +16,9 @@ export class ConfigError extends Error {
   }
 }
 
-const KENDTE_FELTER = ['mine_kanaler', 'alle_kanaler', 'tema', 'skriftstoerrelse'];
+const KENDTE_FELTER = ['mine_kanaler', 'alle_kanaler', 'tema', 'skriftstoerrelse', 'visning', 'laes_op_ved_skift'];
+const VISNINGER = { stor: 'big', liste: 'list' };
+const MAX_SKALA = 3.0;
 const TEMAER = { lys: 'light', mørk: 'dark' };
 
 function tjekListe(navn, værdi, { min, max }, fejl) {
@@ -67,8 +69,20 @@ export function buildConfig(yamlText, knownChannelIds) {
   }
 
   const skala = raw.skriftstoerrelse;
-  if (typeof skala !== 'number' || Number.isNaN(skala) || skala < 0.8 || skala > 1.6) {
-    fejl.push(`skriftstoerrelse: "${skala ?? ''}" er ikke gyldig. Brug et tal mellem 0.8 og 1.6, fx 1.2.`);
+  if (typeof skala !== 'number' || Number.isNaN(skala) || skala < 0.8 || skala > MAX_SKALA) {
+    fejl.push(`skriftstoerrelse: "${skala ?? ''}" er ikke gyldig. Brug et tal mellem 0.8 og 3.0, fx 2.0.`);
+  }
+
+  // User Story 6: stor visning (FR-019, FR-022)
+  const visning = raw.visning === undefined ? 'liste' : String(raw.visning).trim();
+  if (!(visning in VISNINGER)) {
+    fejl.push(`visning: "${visning}" er ikke gyldig. Brug "stor" eller "liste".`);
+  }
+  const JA_NEJ = { ja: true, nej: false, true: true, false: false };
+  const raaLaesOp = raw.laes_op_ved_skift === undefined ? 'nej' : String(raw.laes_op_ved_skift).trim().toLowerCase();
+  const laesOp = JA_NEJ[raaLaesOp];
+  if (laesOp === undefined) {
+    fejl.push(`laes_op_ved_skift: "${raw.laes_op_ved_skift}" er ikke gyldig. Skriv ja eller nej.`);
   }
 
   for (const felt of Object.keys(raw)) {
@@ -78,7 +92,10 @@ export function buildConfig(yamlText, knownChannelIds) {
   if (fejl.length) throw new ConfigError(fejl);
 
   return {
-    config: { version: 1, favorites, channels, theme: TEMAER[tema], textScale: skala },
+    config: {
+      version: 1, favorites, channels, theme: TEMAER[tema], textScale: skala,
+      layout: VISNINGER[visning], readOnChange: laesOp,
+    },
     warnings,
   };
 }

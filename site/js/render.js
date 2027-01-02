@@ -105,6 +105,49 @@ export function tegnKanaler(container, kanaler, { tid, tidspunkt, tale }) {
   container.replaceChildren(...raekker);
 }
 
+/**
+ * Stor visning (User Story 6, contracts/ui.md "Stor visning"): én kanal, hvor hele fladen er én
+ * knap, der læser kanalen op. Indholdet er tekst-elementer, fordi en knap ikke må indeholde
+ * andre knapper eller lister.
+ */
+export function tegnStor(container, kanal, { tid, tidspunkt, tale, nr, antal }) {
+  if (!kanal) {
+    container.replaceChildren(el('p', { class: 'ingen-data', text: 'Ingen kanaler valgt.' }));
+    return;
+  }
+  const linje = (cls, text) => el('span', { class: cls, text });
+  const indhold = [];
+  if (tid === 'nu') {
+    const { nu: program, stop } = nuOgSenere(kanal.programs, tidspunkt);
+    if (program) {
+      indhold.push(linje('titel', program.title));
+      if (stop) indhold.push(linje('tid', `slutter ${formatTid(stop)}`));
+    } else {
+      indhold.push(linje('ingen-data', 'Ingen oplysninger'));
+    }
+  } else {
+    const programmer = tid === 'senere' ? senereProgrammer(kanal, tidspunkt) : iMorgenProgrammer(kanal, tidspunkt);
+    if (tid === 'i-morgen') indhold.push(linje('dag', `I morgen, ${formatDato(naesteMidnat(tidspunkt).toISOString())}`));
+    indhold.push(programmer.length
+      ? el('span', { class: 'senere-liste' }, programmer.map((p) =>
+        el('span', { class: 'linje' }, el('span', { class: 'klokken', text: formatTid(p.start) }), ' ', p.title)))
+      : linje('ingen-data', 'Ingen oplysninger'));
+  }
+  const taler = tale.talerKanal === kanal.id;
+  const knap = el('button', {
+    type: 'button', class: 'stor-flade', 'data-kanal': kanal.id,
+    'aria-label': !tale.harStemme ? `${kanal.name}. Dansk stemme mangler` : taler ? 'Stop oplæsning' : `Læs op: ${kanal.name}`,
+  },
+  el('span', { class: 'stor-top' },
+    linje('kanal-navn', kanal.name),
+    el('span', { class: 'stor-fod' },
+      linje('laes-op-ikon', !tale.harStemme ? 'Dansk stemme mangler' : taler ? '⏹' : '🔊'),
+      linje('placering', `${nr} / ${antal}`))),
+  ...indhold,
+  );
+  container.replaceChildren(knap);
+}
+
 /** Beskeder øverst (contracts/ui.md "Beskeder"). Returnerer teksten, så den kan læses op. */
 export function tegnBesked(container, { generatedAt, fraCache, fejl, tidspunkt }) {
   let tekst = '';

@@ -172,7 +172,30 @@ tidsorden.
 
 ---
 
-## Phase 8: Polish & Cross-Cutting Concerns
+## Phase 8: User Story 6 - Stor visning med én kanal ad gangen (Priority: P1)
+
+**Goal**: Én kanal ad gangen med meget stor tekst, oplæsning ved tryk hvor som helst og store
+knapper til at skifte kanal.
+
+**Independent Test**: Med `layout: "big"` i testdata: kun én kanal vises, tryk på fladen læser op,
+og "Næste"/"Forrige" skifter kanal og går rundt.
+
+### Tests for User Story 6 ⚠️
+
+- [X] T038 [P] [US6] Udvid `tests/data/build-config.test.mjs` med `skriftstoerrelse` op til 3.0, felterne `visning` og `laes_op_ved_skift`, standardværdier når de mangler, og danske fejl ved ugyldige værdier (data-model.md Kanalliste.textScale)
+- [X] T039 [P] [US6] Skriv `tests/ui/us6-stor-visning.spec.js`: accepttest 1-5 fra spec.md User Story 6, placeringen "2 / 5", knapstørrelser efter [contracts/ui.md](./contracts/ui.md#stor-visning-layout-big-user-story-6), at topbjælken ikke skaleres, at skift af udvalg nulstiller til første kanal, og axe uden fejl ved `textScale` 3.0
+
+### Implementation for User Story 6
+
+- [X] T040 [US6] Udvid `scripts/build-config.mjs` og `config/tv-overblik.yaml` med `visning`, `laes_op_ved_skift` og grænsen 3.0 for `skriftstoerrelse`, og giv dem videre i `site/js/data.js` som `layout` og `readOnChange` (gør T038 grøn)
+- [X] T041 [US6] Implementér `tegnStor()` i `site/js/render.js`, tilstanden `indeks` og knapperne "Forrige"/"Næste" i `site/js/app.js` og `site/index.html`, og stilarterne i `site/css/app.css` (gør T039 grøn)
+- [X] T042 [US6] Sæt `visning: stor`, `skriftstoerrelse: 2.0` og `laes_op_ved_skift: ja` i `config/tv-overblik.yaml` som udgangspunkt for brugeren
+
+**Checkpoint**: Brugeren kan bruge siden uden at kunne læse listevisningen.
+
+---
+
+## Phase 9: Polish & Cross-Cutting Concerns
 
 **Purpose**: Hjemmeskærm, brug uden net, tilgængelighedstjek, dokumentation og validering
 

@@ -147,6 +147,17 @@ trigger: schedule (17 3,15 * * *) | push til main (site/**, config/**, data/**, 
      2. genaktivér workflowen via API (R4)
 ```
 
+## Tilføjelse 2027-01-02: Stor visning (User Story 6)
+
+Brugeren kan ikke læse listevisningen. Den store visning bygges oven på de eksisterende moduler:
+
+- `render.js` får `tegnStor()`, der genbruger indholdet fra "Nu" og "Senere" for én kanal.
+- `app.js` får tilstanden `indeks` (vist kanal) og knapperne "Forrige" og "Næste".
+- `build-config.mjs` udvider `skriftstoerrelse` til 3,0 og får felterne `visning` og
+  `laes_op_ved_skift`. `data.js` giver dem videre som `layout` og `readOnChange`.
+- Constitution princip I er opfyldt: knapperne er større end kravet, og oplæsning kræver ikke, at
+  man rammer en bestemt knap.
+
 ## Complexity Tracking
 
 Ingen brud på principperne, der skal begrundes.

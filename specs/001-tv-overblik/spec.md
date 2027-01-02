@@ -4,7 +4,7 @@
 
 **Created**: 2026-12-23
 
-**Status**: Draft
+**Status**: Draft (opdateret 2027-01-02 med User Story 6)
 
 **Input**: User description: "Et opdateret tv-overblik til en svagtseende bruger på Østerbro med alle
 kanalerne i hendes pakke fra Østerbro Antenneforening. Stor skrift på hendes iPad med mulighed for
@@ -125,6 +125,34 @@ Moren kan se programmerne for de næste par dage.
 
 ---
 
+### User Story 6 - Stor visning med én kanal ad gangen (Priority: P1)
+
+*Tilføjet 2027-01-02 efter afprøvning: brugeren kan ikke læse listevisningen, heller ikke med stor
+skrift og høj kontrast.*
+
+Siden viser én kanal ad gangen med så stor tekst, at den fylder skærmen. Moren trykker hvor som
+helst på kanalen for at få den læst op, og skifter kanal med to meget store knapper.
+
+**Why this priority**: Uden den kan brugeren slet ikke bruge løsningen.
+
+**Independent Test**: Sæt `visning: stor` i konfigurationen, åbn siden, og kontrollér, at der kun
+vises én kanal, at et tryk på kanalen læser den op, og at "Næste" og "Forrige" skifter kanal.
+
+**Acceptance Scenarios**:
+
+1. **Given** at konfigurationen har `visning: stor`, **When** moren åbner siden, **Then** ser hun
+   den første af sine kanaler alene på skærmen med kanalnavn, titel og sluttidspunkt.
+2. **Given** den store visning, **When** hun trykker hvor som helst på kanalen, **Then** læses den
+   op på dansk, og et nyt tryk stopper oplæsningen.
+3. **Given** den store visning, **When** hun trykker på "Næste", **Then** vises den næste kanal, og
+   efter den sidste kommer den første igen. "Forrige" går den anden vej.
+4. **Given** at `laes_op_ved_skift` er slået til, **When** hun skifter kanal, **Then** læses den nye
+   kanal op med det samme.
+5. **Given** den store visning, **When** teksten er for lang til skærmen, **Then** ombrydes den og
+   kan rulles lodret, uden at knapperne forsvinder.
+
+---
+
 ### Edge Cases
 
 - **Ingen programdata for en kanal**: Kanalen vises med teksten "Ingen oplysninger" i stedet for
@@ -156,7 +184,14 @@ Moren kan se programmerne for de næste par dage.
   med alle kanaler. Den lille visning MUST være udgangspunktet, hver gang siden åbnes, og
   brugeren MUST kunne skifte mellem dem med én knap.
 - **FR-008**: Standardvisningen MUST være sort tekst på lys baggrund. Administratoren MUST kunne
-  skifte til lys tekst på mørk baggrund og justere skriftstørrelsen uden at ændre koden.
+  skifte til lys tekst på mørk baggrund og justere skriftstørrelsen fra 0,8 til 3,0 gange
+  grundstørrelsen uden at ændre koden.
+- **FR-019**: Siden MUST have en stor visning med én kanal ad gangen. Administratoren MUST kunne
+  vælge mellem stor visning og listevisning i konfigurationen.
+- **FR-020**: I den store visning MUST hele kanalens flade være én knap, der læser kanalen op.
+- **FR-021**: I den store visning MUST der være knapperne "Forrige" og "Næste", hver mindst
+  halvdelen af skærmens bredde og mindst 3 cm høje. Skiftet går rundt fra sidste til første kanal.
+- **FR-022**: Administratoren MUST kunne slå automatisk oplæsning ved kanalskift til og fra.
 
 **Oplæsning**
 

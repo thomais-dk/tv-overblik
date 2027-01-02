@@ -15,7 +15,9 @@ Projektet er bygget med [GitHub Spec Kit](https://github.com/github/spec-kit) (s
 2. Ret filen. Kommentarerne i filen forklarer hver indstilling:
    - `mine_kanaler`: kanalerne i den lille visning, i rækkefølge (højst 10)
    - `tema`: `lys` eller `mørk`
-   - `skriftstoerrelse`: fra `0.8` til `1.6` (1.0 svarer til 32 punkt)
+   - `skriftstoerrelse`: fra `0.8` til `3.0` (1.0 svarer til 32 punkt)
+   - `visning`: `stor` (én kanal ad gangen, tryk hvor som helst for oplæsning) eller `liste`
+   - `laes_op_ved_skift`: `ja` eller `nej` (læs den nye kanal op ved "Forrige"/"Næste")
    - `alle_kanaler`: kanalerne i den udvidede visning, i rækkefølge
 3. Tryk **Commit changes**. Siden er opdateret efter et par minutter.
 
@@ -78,4 +80,5 @@ Uden WebKit installeret kan UI-testene køres med Chromium: `PW_CHROMIUM=/sti/ti
 
 - [x] Principper, specifikation, teknisk plan og opgaveliste
 - [x] Første version: nu, oplæsning, mine/alle kanaler, senere, i morgen
+- [x] Stor visning med én kanal ad gangen og oplæsning ved tryk hvor som helst (2027-01-02)
 - [ ] Afprøvning på iPad'en sammen med brugeren

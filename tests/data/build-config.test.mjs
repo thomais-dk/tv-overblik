@@ -25,6 +25,8 @@ test('gyldig fil giver config.json som i contracts/config.md', () => {
     channels: ['dr1', 'dr2', 'tv2', 'tv3'],
     theme: 'dark',
     textScale: 1.2,
+    layout: 'list',
+    readOnChange: false,
   });
   assert.deepEqual(warnings, []);
 });
@@ -56,7 +58,7 @@ test('Kanalliste.theme: kun lys eller mørk', () => {
 test('Kanalliste.textScale: 0,8-1,6', () => {
   const msg = fejlFor('config-skrift.yaml');
   assert.match(msg, /skriftstoerrelse/);
-  assert.match(msg, /0\.8 og 1\.6/);
+  assert.match(msg, /0\.8 og 3\.0/);
 });
 
 test('ugyldig YAML giver en læsbar fejl', () => {
@@ -80,4 +82,30 @@ test('channels.xml læses med navne og entiteter', () => {
   const channels = parseChannels(fixture('channels.xml'));
   assert.equal(channels.length, 6);
   assert.deepEqual(channels.at(-1), { id: '6eren', name: "6'eren" });
+});
+
+// User Story 6: stor visning
+const basis = 'mine_kanaler: [dr1]\ntema: lys\nalle_kanaler: [dr1, dr2]\n';
+
+test('Kanalliste.textScale: op til 3.0 er tilladt, 3.1 afvises', () => {
+  assert.equal(buildConfig(basis + 'skriftstoerrelse: 3.0\n', channelIds).config.textScale, 3);
+  assert.throws(() => buildConfig(basis + 'skriftstoerrelse: 3.1\n', channelIds), /mellem 0\.8 og 3\.0/);
+});
+
+test('visning og laes_op_ved_skift giver layout og readOnChange', () => {
+  const { config } = buildConfig(basis + 'skriftstoerrelse: 2\nvisning: stor\nlaes_op_ved_skift: ja\n', channelIds);
+  assert.equal(config.layout, 'big');
+  assert.equal(config.readOnChange, true);
+});
+
+test('uden visning og laes_op_ved_skift bruges liste og nej', () => {
+  const { config, warnings } = buildConfig(basis + 'skriftstoerrelse: 1\n', channelIds);
+  assert.equal(config.layout, 'list');
+  assert.equal(config.readOnChange, false);
+  assert.deepEqual(warnings, []);
+});
+
+test('ugyldig visning og laes_op_ved_skift afvises på dansk', () => {
+  assert.throws(() => buildConfig(basis + 'skriftstoerrelse: 1\nvisning: kæmpe\n', channelIds), /visning: "kæmpe".*"stor" eller "liste"/);
+  assert.throws(() => buildConfig(basis + 'skriftstoerrelse: 1\nlaes_op_ved_skift: måske\n', channelIds), /laes_op_ved_skift: "måske".*ja eller nej/);
 });

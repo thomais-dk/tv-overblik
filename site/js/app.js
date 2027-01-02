@@ -3,14 +3,17 @@
 
 import { hentData } from './data.js';
 import { nu, naesteSkift } from './time.js';
-import { tegnKanaler, tegnBesked, skiftBeskrivelse } from './render.js';
+import { tegnKanaler, tegnStor, tegnBesked, skiftBeskrivelse } from './render.js';
 import { findDanskStemme, harDanskStemme, laesOp, stop, tekstForRaekke } from './speech.js';
 
 const tilstand = {
   udvalg: 'mine',     // 'mine' | 'alle'
   tid: 'nu',          // 'nu' | 'senere' | 'i-morgen'
   talerKanal: null,   // id på kanalen, der læses op, eller 'alle'
+  indeks: 0,          // vist kanal i den store visning (User Story 6)
 };
+
+const erStor = () => data?.config.layout === 'big';
 
 let data = null;
 let timer = null;
@@ -38,6 +41,9 @@ function opdaterKnapper() {
   udvalgKnap.textContent = alle ? 'Mine kanaler' : 'Alle kanaler';
   udvalgKnap.setAttribute('aria-label', alle ? 'Vis kun mine kanaler' : 'Vis alle kanaler');
   const laesAlle = $('#knap-laes-alle');
+  laesAlle.hidden = erStor();
+  const antal = synligeKanaler().length;
+  $('.stor-navigation').hidden = !erStor() || antal < 2;
   laesAlle.disabled = !harDanskStemme();
   laesAlle.textContent = !harDanskStemme() ? 'Dansk stemme mangler' : tilstand.talerKanal === 'alle' ? 'Stop oplæsning' : 'Læs alle op';
   laesAlle.setAttribute('aria-label', !harDanskStemme() ? 'Dansk stemme mangler'
@@ -48,11 +54,16 @@ function tegn() {
   const tidspunkt = nu();
   const main = $('#kanaler');
   tegnBesked($('#besked'), { ...data, tidspunkt });
-  tegnKanaler(main, synligeKanaler(), {
-    tid: tilstand.tid,
-    tidspunkt,
-    tale: { talerKanal: tilstand.talerKanal, harStemme: harDanskStemme() },
-  });
+  const kanaler = synligeKanaler();
+  const tale = { talerKanal: tilstand.talerKanal, harStemme: harDanskStemme() };
+  if (erStor()) {
+    tilstand.indeks = kanaler.length ? ((tilstand.indeks % kanaler.length) + kanaler.length) % kanaler.length : 0;
+    tegnStor(main, kanaler[tilstand.indeks], {
+      tid: tilstand.tid, tidspunkt, tale, nr: tilstand.indeks + 1, antal: kanaler.length,
+    });
+  } else {
+    tegnKanaler(main, kanaler, { tid: tilstand.tid, tidspunkt, tale });
+  }
   main.setAttribute('aria-busy', 'false');
   opdaterKnapper();
   planlaegNaeste(tidspunkt);
@@ -102,9 +113,18 @@ function laesAlle() {
   tegn();
 }
 
+/** Forrige/Næste i den store visning. Går rundt. Læser op, hvis readOnChange er slået til. */
+function skiftKanal(retning) {
+  stopTale();
+  tilstand.indeks += retning;
+  tegn();
+  const kanal = synligeKanaler()[tilstand.indeks];
+  if (kanal && data.config.readOnChange && harDanskStemme()) laesKanal(kanal.id);
+}
+
 function skift(aendring) {
   stopTale();
-  Object.assign(tilstand, aendring);
+  Object.assign(tilstand, { indeks: 0 }, aendring);
   tegn();
   window.scrollTo({ top: 0 });
 }
@@ -116,7 +136,15 @@ function forbind() {
   $('#knap-udvalg').addEventListener('click', () => skift({ udvalg: tilstand.udvalg === 'alle' ? 'mine' : 'alle' }));
   $('#knap-laes-alle').addEventListener('click', laesAlle);
 
+  $('#knap-forrige').addEventListener('click', () => skiftKanal(-1));
+  $('#knap-naeste').addEventListener('click', () => skiftKanal(1));
+
   $('#kanaler').addEventListener('click', (e) => {
+    const flade = e.target.closest('button.stor-flade');
+    if (flade) {
+      if (harDanskStemme()) laesKanal(flade.dataset.kanal);
+      return;
+    }
     const laes = e.target.closest('button.laes-op');
     if (laes && !laes.disabled) {
       laesKanal(laes.dataset.kanal);

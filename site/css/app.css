@@ -81,8 +81,9 @@ button:focus-visible {
   outline-offset: 4px;
 }
 
-/* Topbjælke */
+/* Topbjælke: skaleres ikke over 59 px, så den altid kan være der (User Story 6) */
 .topbjaelke {
+  font-size: min(var(--tekst), 59px);
   position: sticky;
   top: 0;
   z-index: 2;
@@ -202,6 +203,90 @@ main { padding: 0 var(--luft); }
 }
 
 .bundbjaelke button { width: min(100%, 12em); }
+
+/* Stor visning: én kanal ad gangen (User Story 6, contracts/ui.md "Stor visning") */
+:root[data-visning="stor"] main {
+  padding-bottom: calc(160px + var(--luft) * 3 + env(safe-area-inset-bottom));
+}
+
+.stor-flade {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2em;
+  width: 100%;
+  min-height: calc(100vh - 420px);
+  margin: var(--luft) 0;
+  padding: calc(var(--luft) * 1.5);
+  border-width: 6px;
+  border-radius: 28px;
+  text-align: left;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.stor-flade .kanal-navn { font-size: 1em; font-weight: 800; color: var(--fremhaev); }
+.stor-flade .titel { font-size: 1.25em; line-height: 1.05; }
+.stor-flade .tid,
+.stor-flade .dag,
+.stor-flade .ingen-data { font-size: 0.9em; font-weight: 400; color: var(--daempet); }
+
+/* Store ord deles med bindestreg efter danske regler i stedet for at knække midt i ordet. */
+.stor-flade { overflow-wrap: break-word; hyphens: auto; -webkit-hyphens: auto; }
+
+/* Topbjælken fylder kun én linje i den store visning, også i stående format. */
+:root[data-visning="stor"] .topbjaelke { font-size: 44px; padding: calc(var(--luft) * 0.75) var(--luft); }
+:root[data-visning="stor"] .topbjaelke nav { flex-wrap: nowrap; gap: calc(var(--luft) * 0.75); }
+:root[data-visning="stor"] .topbjaelke button { padding: 0 calc(var(--luft) * 0.9); white-space: nowrap; }
+.stor-flade .senere-liste { display: flex; flex-direction: column; gap: 0.3em; }
+.stor-flade .linje { display: block; }
+.stor-flade .klokken { display: inline-block; min-width: 3.2em; font-weight: 400; color: var(--daempet); }
+
+.stor-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--luft);
+}
+
+.stor-fod {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  flex-shrink: 0;
+  font-size: min(var(--tekst), 59px);
+  font-weight: 400;
+  line-height: 1.1;
+}
+
+/* Liggende format: mindre luft, så kanal, titel og sluttid kan stå over knapperne. */
+@media (orientation: landscape) {
+  :root[data-visning="stor"] .stor-flade { min-height: 0; margin: calc(var(--luft) * 0.5) 0; padding: var(--luft) calc(var(--luft) * 1.5); gap: 0.05em; }
+  :root[data-visning="stor"] .stor-navigation { padding-top: calc(var(--luft) * 0.5); }
+  :root[data-visning="stor"] .stor-fod { flex-direction: row; align-items: center; gap: var(--luft); }
+  :root[data-visning="stor"] .stor-flade,
+  :root[data-visning="stor"] .stor-flade .titel { line-height: 1; }
+  :root[data-visning="stor"] .topbjaelke { padding-top: 12px; padding-bottom: 12px; }
+  :root[data-visning="stor"] main { padding-bottom: calc(160px + var(--luft) * 2); }
+}
+
+.stor-navigation {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 3;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--luft);
+  padding: var(--luft);
+  padding-bottom: max(var(--luft), env(safe-area-inset-bottom));
+  background: var(--baggrund);
+  border-top: 4px solid var(--streg);
+  font-size: 59px;
+}
+
+.stor-navigation[hidden] { display: none; }
+.stor-navigation button { min-height: 160px; width: 100%; padding: 0 0.3em; }
 
 @media (prefers-reduced-motion: reduce) {
   * { scroll-behavior: auto !important; transition: none !important; }
